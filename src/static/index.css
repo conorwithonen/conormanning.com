@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@layer components {
+    .btn-nav {
+        box-shadow: 2px 2px #bbb;
+        @apply border-1 border-solid border-black;
+        &:hover {
+            background-color: black;
+            color: white;
+        }
+    }
+}
+h1, h2 {
+    @apply font-bold;
+}
+body {
+    box-shadow: 2px 2px #bbb;
+}

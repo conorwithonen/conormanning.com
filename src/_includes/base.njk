@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-stone-100 font-sans">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/output.css">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js" integrity="sha384-Akqfrbj/HpNVo8k11SXBb6TlBWmXXlYQrCSqEWmyKJe+hDm3Z/B2WVG4smwBkRVm" crossorigin="anonymous"></script> -->
+    <title>{{ title }}</title>
+</head>
+<body class="mx-auto max-w-3xl bg-white border border-black p-5 lg:my-5">
+    <header class="container mb-4">
+        <h1 class="mb-2 text-6xl lg:text-8xl uppercase chroma">
+            Conor Manning
+        </h1>
+        <!-- <h1 class="mb-2 text-4xl lg:text-7xl uppercase">
+            Co<span class="chroma">n</span>or Manning
+        </h1> -->
+        <!-- <h1 class="mb-2">Conor Manning</h1> -->
+        {% include 'nav.njk' %}
+    </header>
+    <main>
+        {{ content | safe }}
+    </main>
+    <div class="container">
+        <footer class="mt-4">
+            <hr>
+            <div>
+               <small class="text-gray-400 uppercase">
+                   copyright 2025. thinkingausjus. muertadeli. free palestine.
+                   <p class="">"Gone Clubbin" by <a href="https://instagram.com/caroclutter/">caroclutter</a></p>
+               </small>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
