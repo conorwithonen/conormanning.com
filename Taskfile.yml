@@ -72,7 +72,7 @@ tasks:
     deps:
       - download-tailwind-binary
     cmds:
-      - ./{{.TAILWIND}} -i src/public/input.css -o src/public/output.css --watch
+      - ./{{.TAILWIND}} -i src/static/input.css -o src/static/output.css --watch
 
   start-dev-server:
     desc: Starts CSS watch and nginx

@@ -2,6 +2,56 @@
 layout: base
 title: Conor Manning - Contact
 ---
-<p>
-    A contact page
-</p>
+<h2>Contact Me</h2>
+<hr class="solid mb-4">
+<div class="columns-2xs pb-4">
+    <div class="column break-inside-avoid-column">
+        <form id="contact-form" class="mb-4" hx-post="/contact/submit" hx-swap="outerHTML" hx-indicator="#form-submit-button">
+            <div class="mb-2">
+                <label for="name" class="block text-sm font-medium text-gray-700">Name:</label>
+                <input type="text" id="name" name="name" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    placeholder="Your name">
+            </div>
+
+            <div class="mb-2">
+                <label for="email" class="block text-sm font-medium text-gray-700">Email:</label>
+                <input type="email" id="email" name="email" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    placeholder="Email address">
+            </div>
+
+            <div class="mb-2">
+                <textarea id="message" name="message" rows="4" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    placeholder="Your message"></textarea>
+            </div>
+
+            <div class="mb-2">
+                <label for="contactType" class="block text-sm font-medium text-gray-700">Contact Type:</label>
+                <select id="contactType" name="contactType" required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                    <option value="">Select a contact type...</option>
+                    <option value="comment">Comment</option>
+                    <option value="compliment">Compliment</option>
+                    <option value="complaint">Complaint</option>
+                    <option value="question">Question</option>
+                </select>
+            </div>
+
+            <div class="mt-4">
+                <button id="form-submit-button" type="submit"
+                    class="btn-nav hover-2 py-2 px-4 text-sm font-medium">
+                    Send Message →
+                </button>
+            </div>
+
+            <div id="submitStatus" class="hidden">
+                <!-- Status messages will be inserted here by HTMX -->
+            </div>
+        </form>
+    </div>
+    <div class="column">
+        <p class="text-gray-700">Write me some nonsense</p>
+    </div>
+</div>
