@@ -8,7 +8,7 @@ title: Conor Manning - FAQ
     {% for item in faqs %}
     <hr class="solid mb-4">
     <div class="faq-item break-inside-avoid-column mb-4">
-        <button class="faq-question w-full text-left p-4 bg-transparent hover:bg-gray-100 transition-all flex justify-between items-center"
+        <button class="faq-question w-full text-left p-4 bg-transparent transition-all flex justify-between items-center {{item.color}}"
                 hx-get="#"
                 hx-trigger="click"
                 hx-swap="outerHTML">

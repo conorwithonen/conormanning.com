@@ -4,18 +4,28 @@
     "answer": [
       "That will eventually be thinkingaujus.com.",
       "When I started doing all of this I originally had my \"personal\" site and the sandwich api in the same place. It was a weirdly architected tech stack so I ended up separating them so that the personal site could be a lot more lightweight and adjustable."
-    ]
+    ],
+    "color": "hover:bg-blue-100"
   },
   {
     "question": "Is a hotdog a sandwich?",
     "answer": [
       "No."
-    ]
+    ],
+    "color": "hover:bg-pink-100"
   },
   {
     "question": "How old is wallace?",
     "answer": [
       "He is about 10 years old."
-    ]
+    ],
+    "color": "hover:bg-cyan-100"
+  },
+  {
+    "question": "What's the difference between 'the juice' & 'the sauce?'",
+    "answer": [
+      "The juice is temporary, the sauce is forever."
+    ],
+    "color": "hover:bg-red-100"
   }
 ]

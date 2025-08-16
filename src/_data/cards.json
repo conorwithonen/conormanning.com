@@ -2,12 +2,13 @@
   {
     "eyebrow": "Me",
     "body": [
-      "DevOps Engineer by day, anything else by night.",
-      "I am currenly based in Austin, TX working in (and enjoying) the cross section of technology and pop culture.",
+      "DevOps Engineer by day, literally anything else by night.",
+      "I am currently based in Austin, TX working in (and enjoying) the cross section of technology and pop culture.",
       "My interests outside of work include music, movies, sports, and eating food.",
-      "I predominately root for the Dallas Stars and Liverpool. My favorite sandwich is the (currently) the French Dip at Bartlett's in Austin."
+      "I predominantly root for the Dallas Stars and Liverpool. My favorite sandwich is (currently) the French Dip at Bartlett's in Austin."
     ],
-    "image": "static/clubbin-logo.png"
+    "image": "static/clubbin-logo.png",
+    "image_caption": "<small class=\"text-gray-400\">\"Gone Clubbin\" by <a href=\"https://instagram.com/caroclutter/\">caroclutter</a></small>"
   },
   {
     "eyebrow": "Wallace",
@@ -18,7 +19,7 @@
     "image": "static/wallace_salad_cropped.jpg"
   },
   {
-    "eyebrow": "Thiking Au Jus",
+    "eyebrow": "Thinking Au Jus",
     "body": [
       "Coming Soon!",
       "I have cataloged every sandwich I've eaten since 2019 and have been <em>slowly</em> importing them into an database to feed an API. This will eventually power the data layer of thinkingaujus.com."

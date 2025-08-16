@@ -2,4 +2,4 @@
 _site
 node_modules
 tailwindcss
-**/output.css
+src/static/output.css
