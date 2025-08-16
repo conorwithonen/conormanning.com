@@ -1,0 +1,21 @@
+[
+  {
+    "question": "Where is all of the sandwich data?",
+    "answer": [
+      "That will eventually be thinkingaujus.com.",
+      "When I started doing all of this I originally had my \"personal\" site and the sandwich api in the same place. It was a weirdly architected tech stack so I ended up separating them so that the personal site could be a lot more lightweight and adjustable."
+    ]
+  },
+  {
+    "question": "Is a hotdog a sandwich?",
+    "answer": [
+      "No."
+    ]
+  },
+  {
+    "question": "How old is wallace?",
+    "answer": [
+      "He is about 10 years old."
+    ]
+  }
+]

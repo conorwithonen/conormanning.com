@@ -1,7 +1,45 @@
 ---
 layout: base
-title: Conor Manning - Contact
+title: Conor Manning - FAQ
 ---
-<p>
-    A faq page
-</p>
+
+<h2>FAQ</h2>
+<div class="faq-container pb-4">
+    {% for item in faqs %}
+    <hr class="solid mb-4">
+    <div class="faq-item break-inside-avoid-column mb-4">
+        <button class="faq-question w-full text-left p-4 bg-transparent hover:bg-gray-100 transition-all flex justify-between items-center"
+                hx-get="#"
+                hx-trigger="click"
+                hx-swap="outerHTML">
+            <span>{{ item.question }}</span>
+            <span class="expand-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none;">
+            {% for line in item.answer%}
+            <p class="px-4 pb-4">
+                {{ line }}
+            </p>
+            {% endfor %}
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+<script>
+    document.body.addEventListener('click', function(e) {
+        if (e.target.matches('.faq-question') || e.target.closest('.faq-question')) {
+            const button = e.target.matches('.faq-question') ? e.target : e.target.closest('.faq-question');
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.expand-icon');
+            const isHidden = answer.style.display === 'none';
+
+            answer.style.display = isHidden ? 'block' : 'none';
+            icon.textContent = isHidden ? '−' : '+';
+
+            // Create the new button state
+            const newButton = button.cloneNode(true);
+            button.parentNode.replaceChild(newButton, button);
+        }
+    });
+</script>

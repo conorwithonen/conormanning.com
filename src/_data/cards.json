@@ -1,0 +1,28 @@
+[
+  {
+    "eyebrow": "Me",
+    "body": [
+      "DevOps Engineer by day, anything else by night.",
+      "I am currenly based in Austin, TX working in (and enjoying) the cross section of technology and pop culture.",
+      "My interests outside of work include music, movies, sports, and eating food.",
+      "I predominately root for the Dallas Stars and Liverpool. My favorite sandwich is the (currently) the French Dip at Bartlett's in Austin."
+    ],
+    "image": "static/clubbin-logo.png"
+  },
+  {
+    "eyebrow": "Wallace",
+    "body": [
+      "My cat deserves a spot on the site because he likes to \"help\" me. Either by yelling at me, scaring me when I have headphones in, or chewing my power cables where they meet the outlet. He simply will not stop helping.",
+      "Basically if anything on this site is broken then it's his fault"
+    ],
+    "image": "static/wallace_salad_cropped.jpg"
+  },
+  {
+    "eyebrow": "Thiking Au Jus",
+    "body": [
+      "Coming Soon!",
+      "I have cataloged every sandwich I've eaten since 2019 and have been <em>slowly</em> importing them into an database to feed an API. This will eventually power the data layer of thinkingaujus.com."
+    ],
+    "image": "static/hero_sando.png"
+  }
+]

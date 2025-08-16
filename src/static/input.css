@@ -15,10 +15,9 @@
     --hover-color-2: darkmagenta;
     --hover-color-3: fuchsia;
     --hover-color-4: crimson;
-    --hover-color-5: red;
+    --hover-color-5: aqua;
     --hover-color-6: orange;
     --hover-color-7: yellow;
-    --hover-color-8: aqua;
 
     &:hover {
       color: black;
@@ -67,6 +66,44 @@
             .035em 0px orange,
             .035em -.035em yellow,
             0px -.035em aqua;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.faq-question {
+    @apply font-bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.faq-question:focus {
+    outline: none;
+    background-color: #f5f5f5;
+}
+
+.faq-answer {
+    background-color: #ffffff;
+}
+
+.expand-icon {
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+input, textarea, select {
+    box-shadow: 2px 2px #bbb;
 }
 img {
     @apply pt-2;

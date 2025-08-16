@@ -4,70 +4,23 @@ title: Conor Manning
 ---
 
 <h2>About</h2>
+
+{% for card in cards %}
 <hr class="solid mb-4">
 <div class="columns-2xs pb-4">
     <!-- Column one / top -->
     <div class="column break-inside-avoid-column">
-        <h2>Me</h2>
-         <p class="">
-             DevOps Engineer by day, anything else by night.
-          </p>
-         <p>
-             I am currenly based in Austin, TX working in (and enjoying) the cross section of technology and pop culture.
-         </p>
-         <p class="">
-            My interests outside of work include music, movies, sports, and eating food.
-         </p>
-         <p>
-             I predominately root for the Dallas Stars and Liverpool. My favorite sandwich is the (currently) the French Dip at Bartlett's in Austin.
-         </p>
-
+        <h2>{{ card.eyebrow }}</h2>
+        <!-- Handle line breaks from the json -->
+        {% for line in card.body %}
+            <p>{{ line }}</p>
+        {% endfor %}
     </div>
     <!-- Column two / bottom -->
     <div class="column">
         <p class="">
-            <a><img src="/static/clubbin-logo.png" class="mx-auto"></a>
+            <a><img src="{{ card.image }}" class="mx-auto"></a>
         </p>
     </div>
 </div>
-<hr class="solid mb-4">
-<div class="columns-2xs pb-4">
-    <!-- Column one / top -->
-    <div class="column break-inside-avoid-column pb-1">
-        <h2>Wallace</h2>
-         <p class="">
-             My cat deserves a spot on the site because he likes to "help" me. Either by yelling at me, scaring me when I have headphones in,
-             or chewing my power cables where they meet the outlet. He simply will not stop helping.
-          </p>
-         <p>
-             Basically if anything on this site is broken then it's his fault.
-         </p>
-    </div>
-    <!-- Column two / bottom -->
-    <div class="column">
-        <p class="">
-            <a><img src="static/wallace_salad_cropped.jpg" class="mx-auto"></a>
-        </p>
-    </div>
-</div>
-<!-- <h2>Sandwiches</h2> -->
-<hr class="solid mb-4">
-<div class="columns-2xs pb-4">
-    <!-- Column one / top -->
-    <div class="column break-inside-avoid-column pb-1">
-        <h2>Thinking Au Jus</h2>
-         <p class="">
-             Coming Soon!
-          </p>
-         <p>
-             I have cataloged every sandwich I've eaten since 2019 and have been <em>slowly</em> importing them into an Database to feed an API.
-             This will eventually power the data layer of thinkingaujus.com.
-         </p>
-    </div>
-    <!-- Column two / bottom -->
-    <div class="column">
-        <p class="">
-            <a><img src="static/hero_sando.png" class="mx-auto"></a>
-        </p>
-    </div>
-</div>
+{% endfor %}
