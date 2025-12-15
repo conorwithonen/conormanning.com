@@ -11,6 +11,8 @@ vars:
   CONTAINER_NAME: conormanning_{{.APP_NAME}}
   TAILWIND: tailwindcss
 
+dotenv: ['.env']
+
 tasks:
   build-nginx-server:
     desc: Builds the basic nginx docker for dev
@@ -87,3 +89,10 @@ tasks:
       - docker rm {{.CONTAINER_NAME}}
       - docker rmi {{.CONTAINER_IMAGE}}
       - rm {{.TAILWIND}}
+
+  deploy:
+    desc: Build with Eleventy and sync with S3
+    cmds:
+      - npx @11ty/eleventy
+      - aws s3 sync _site $S3_BUCKET
+      - aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"

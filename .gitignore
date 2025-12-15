@@ -3,3 +3,4 @@ _site
 node_modules
 tailwindcss
 src/static/output.css
+.env
