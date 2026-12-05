@@ -9,90 +9,36 @@ vars:
   APP_NAME: dotcom-minimal
   CONTAINER_IMAGE: conormanning:{{.APP_NAME}}
   CONTAINER_NAME: conormanning_{{.APP_NAME}}
-  TAILWIND: tailwindcss
+  TAILWIND: npx tailwindcss
 
 dotenv: ['.env']
 
 tasks:
-  build-nginx-server:
-    desc: Builds the basic nginx docker for dev
-    cmds:
-      - echo "Building the nginx container"
-      - |
-        docker build -t {{.CONTAINER_IMAGE}} .
-    internal:
-      true
 
-  run-nginx-server:
-    desc: Run the test nginx image
-    cmds:
-      - echo "Running the nginx image"
-      - |
-        docker run \
-        -d \
-        --name {{.CONTAINER_NAME}} \
-        -p 8080:80 \
-        -v $(pwd)/_site:/usr/share/nginx/html \
-        {{.CONTAINER_IMAGE}}
-    internal:
-      true
-
-  start-nginx:
-    desc: Creates and runs a container for the nginx server.
-    cmds:
-      - task: build-nginx-server
-      - task: run-nginx-server
-
-  download-tailwind-binary:
-    desc: Downloads the tailwind binary
-    vars:
-      ARCH:
-        sh: arch
-      RAW_OS:
-        sh: echo $(uname) | tr '[:upper:]' '[:lower:]'
-      OS:
-        sh: |
-          os=$(uname | tr '[:upper:]' '[:lower:]')
-          if [ "$os" = "darwin" ]; then
-            echo "macos"
-          else
-            echo "$os"
-          fi
-      BINARY: tailwindcss-{{.OS}}-{{.ARCH}}
-
-    sources:
-      - "{{.TAILWIND}}"
-    generates:
-      - "{{.TAILWIND}}"
-    cmds:
-      - curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/{{.BINARY}}
-      - chmod +x {{.BINARY}}
-      - mv {{.BINARY}} {{.TAILWIND}}
-
-  watch-css:
+  css:watch:
     desc: Starts the development server and CSS.
-    deps:
-      - download-tailwind-binary
     cmds:
-      - ./{{.TAILWIND}} -i src/static/input.css -o src/static/output.css --watch
+      - npx tailwindcss -i src/static/input.css -o src/static/output.css --watch
 
-  start-dev-server:
+  start:
     desc: Starts CSS watch and nginx
-    cmds:
-      - task: start-nginx
-      - task: watch-css
+    deps:
+      - site:serve
+      - css:watch
 
-  cleanup:
-    desc: Removes all of the debug container stuff
+  site:serve:
+    desc: Serves the code at port 8080
     cmds:
-      - docker stop {{.CONTAINER_NAME}}
-      - docker rm {{.CONTAINER_NAME}}
-      - docker rmi {{.CONTAINER_IMAGE}}
-      - rm {{.TAILWIND}}
+      - npx @11ty/eleventy --serve
 
-  deploy:
-    desc: Build with Eleventy and sync with S3
+  site:build:
+    desc: Serves the code at port 8080
     cmds:
       - npx @11ty/eleventy
+
+  site:deploy:
+    desc: Build with Eleventy and sync with S3
+    cmds:
+      - site:build
       - aws s3 sync _site $S3_BUCKET
       - aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"

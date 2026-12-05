@@ -1,6 +1,6 @@
 .task
 _site
 node_modules
-tailwindcss
+tailwindcss**
 src/static/output.css
 .env
