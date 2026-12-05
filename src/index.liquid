@@ -6,22 +6,19 @@ title: Conor Manning
 <h2>About</h2>
 
 {% for card in cards %}
-<hr class="solid mb-4">
-<div class="columns-2xs pb-4">
-    <!-- Column one / top -->
-    <div class="column break-inside-avoid-column">
+<hr class="solid">
+<section class="about-section">
+    <div>
         <h2>{{ card.eyebrow }}</h2>
-        <!-- Handle line breaks from the json -->
         {% for line in card.body %}
             <p>{{ line }}</p>
         {% endfor %}
     </div>
-    <!-- Column two / bottom -->
-    <div class="column">
-        <p class="text-center">
-            <a><img src="{{ card.image }}" class="mx-auto"></a>
-            {{card.image_caption}}
-        </p>
-    </div>
-</div>
+    <figure>
+        <img src="{{ card.image }}" alt="{{ card.image_alt or card.eyebrow }}" class="{{ card.image_class }}">
+        {% if card.image_caption %}
+            <figcaption>{{ card.image_caption }}</figcaption>
+        {% endif %}
+    </figure>
+</section>
 {% endfor %}

@@ -39,6 +39,6 @@ tasks:
   site:deploy:
     desc: Build with Eleventy and sync with S3
     cmds:
-      - site:build
+      - task: site:build
       - aws s3 sync _site $S3_BUCKET
       - aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"

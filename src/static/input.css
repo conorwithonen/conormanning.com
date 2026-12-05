@@ -1,14 +1,45 @@
+/* input.css */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@800&display=swap');
 @import "tailwindcss";
-@tailwind utilities;
+
+@theme {
+  /* Overriding --font-sans sets the global default font */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-title: "Unbounded", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base element styles live in the base layer so utility classes
+   (pt-0, mb-6, text-4xl, etc.) can still override them. */
+@layer base {
+  h1, h2 {
+    @apply font-bold;
+  }
+
+  h2 {
+    @apply font-bold text-xl mt-8 mb-2;
+  }
+
+  p {
+    @apply mb-3;
+  }
+
+  img {
+    @apply max-w-full h-auto;
+  }
+}
 
 @layer components {
   .btn-nav {
-    @apply border border-black text-center flex-1;
+    @apply font-mono border border-black text-center flex-1;
     box-shadow: 2px 2px #bbb;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.1s, box-shadow 0.1s;
 
     /* Define CSS custom properties for our hover colors */
     --hover-color-1: blue;
@@ -18,9 +49,11 @@
     --hover-color-5: aqua;
     --hover-color-6: orange;
     --hover-color-7: yellow;
+    --hover-color-8: limegreen;
 
     &:hover {
       color: black;
+      transform: translate(1px, 1px); /* "pressed" feel */
     }
 
     /* Create different hover classes for shadow */
@@ -32,26 +65,55 @@
     &.hover-6:hover, &.hover-6.active { box-shadow: 2px 2px var(--hover-color-6); }
     &.hover-7:hover, &.hover-7.active { box-shadow: 2px 2px var(--hover-color-7); }
     &.hover-8:hover, &.hover-8.active { box-shadow: 2px 2px var(--hover-color-8); }
+  }
 
-    /* Create different hover classes for background */
-    /*&.hover-1:hover { background-color: var(--hover-color-1); }
-    &.hover-2:hover { background-color: var(--hover-color-2); }
-    &.hover-3:hover { background-color: var(--hover-color-3); }
-    &.hover-4:hover { background-color: var(--hover-color-4); }
-    &.hover-5:hover { background-color: var(--hover-color-5); }
-    &.hover-6:hover { background-color: var(--hover-color-6); }
-    &.hover-7:hover { background-color: var(--hover-color-7); }
-    &.hover-8:hover { background-color: var(--hover-color-8); }*/
+  /* Text + image block used for About / Wallace / Thinking Au Jus.
+     Usage:
+       <section class="about-section">
+         <div> <h2>Me</h2> <p>...</p> </div>
+         <figure> <img src="..." alt="..."> <figcaption>...</figcaption> </figure>
+       </section>
+  */
+  .about-section {
+    @apply grid gap-6 py-6 items-start;
+  }
+
+  .about-section h2 {
+    @apply mt-0;
+  }
+
+  .about-section figure {
+    @apply m-0;
+  }
+
+  .about-section img {
+    @apply w-full block;
+  }
+
+  .about-section img.img-small {
+    @apply max-w-56 mx-auto;
+  }
+
+  .about-section figure:has(.img-small) figcaption {
+    @apply text-center;
+  }
+  .about-section figcaption {
+    @apply text-sm text-gray-500 mt-2;
   }
 }
 
-/* Rest of your CSS remains the same */
-@layer utilities {
-  @media (max-width: 767px) {
-    .grid {
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-    }
+@media (min-width: 768px) {
+  .about-section {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile nav: 3 x 2 grid. Scoped to the nav only (add class="nav-grid"
+   to the nav's grid container) so it no longer affects every .grid. */
+@media (max-width: 767px) {
+  .nav-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
   }
 }
 
@@ -84,11 +146,12 @@
     font-size: 1.1rem;
     cursor: pointer;
     border: none;
-    outline: none;
 }
 
-.faq-question:focus {
-    outline: none;
+/* Visible focus for keyboard users (mouse clicks won't show the outline) */
+.faq-question:focus-visible {
+    outline: 2px solid black;
+    outline-offset: -2px;
     background-color: #f5f5f5;
 }
 
@@ -104,18 +167,6 @@
 
 input, textarea, select {
     box-shadow: 2px 2px #bbb;
-}
-img {
-    @apply pt-2;
-}
-
-h1, h2 {
-  @apply font-bold;
-}
-
-p {
-    @apply mb-0.5;
-    @apply pt-2;
 }
 
 body {
