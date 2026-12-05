@@ -3,7 +3,7 @@
     "eyebrow": "Me",
     "body": [
       "DevOps Engineer by day, literally anything else by night.",
-      "I am currently based in Austin, TX working in the cross section of technology and pop culture.",
+      "I am currently based in Austin, TX working in the intersection of technology and pop culture.",
       "My interests outside of work include music, movies, sports, and eating food.",
       "I predominantly root for the Texas Stars, Dallas Stars, and Liverpool. My favorite sandwich is (currently) the French Dip at Bartlett's here in town."
     ],
@@ -22,7 +22,7 @@
     "eyebrow": "Thinking Au Jus",
     "body": [
       "Coming Soon!",
-      "I have cataloged every sandwich I've eaten since 2019 and have been <em>slowly</em> importing them into an database to feed an API. This will eventually power the data layer of thinkingaujus.com."
+      "I have cataloged every sandwich I've eaten since 2019 and have been <em>slowly</em> importing them into a database to feed an API. This will eventually power the data layer of thinkingaujus.com."
     ],
     "image": "static/hero_sando.png"
   }
