@@ -1,15 +1,10 @@
 # https://taskfile.dev
-# TODO: Run tailwind in a way that uses task's watch and not the tailwind CLI's
 
 version: '3'
 
 vars:
-  DOCKERFILE: Dockerfile
-  SRC: '{{.USER_WORKING_DIR}}'
-  APP_NAME: dotcom-minimal
-  CONTAINER_IMAGE: conormanning:{{.APP_NAME}}
-  CONTAINER_NAME: conormanning_{{.APP_NAME}}
-  TAILWIND: npx tailwindcss
+  S3_BUCKET: s3://conor-manning-static
+  DISTRIBUTION_ID: E1R0NMQBHM2O99
 
 dotenv: ['.env']
 
@@ -19,6 +14,7 @@ tasks:
     desc: Starts the development server and CSS.
     cmds:
       - npx tailwindcss -i src/static/input.css -o src/static/output.css --watch
+    internal: true
 
   start:
     desc: Starts CSS watch and nginx
@@ -32,7 +28,7 @@ tasks:
       - npx @11ty/eleventy --serve
 
   site:build:
-    desc: Serves the code at port 8080
+    desc: Build the code from eleventy tempalates
     cmds:
       - npx @11ty/eleventy
 
@@ -42,3 +38,4 @@ tasks:
       - task: site:build
       - aws s3 sync _site $S3_BUCKET
       - aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"
+

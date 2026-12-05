@@ -2,18 +2,19 @@
 A *very* basic (currently) static site that is hosted in AWS via S3 and cloudfront.
 
 ## Local Development
-> Requires: npm
+> Requires: npm, task
 1. Clone it down
 2. `npm install`
-3. `npm run start` from here you can also chose to start the css watching in another terminal. `npx @tailwindcss/cli -i ./src/static/input.css -o ./src/static/output.css --watch`
+3. `task start` 
 
 ## Build and Deploy
->Requires: AWS cli
+>Requires: AWS cli, task
 ### Tasks
-1. `task deploy`
+1. `aws login`
+1. `task site:deploy`
 
 ### Manual 
-1. Add `S3_BUCKET` and `DISTRIBUTION_ID` to `.env`
+1. Add `S3_BUCKET` and `DISTRIBUTION_ID` to `env`
 2. `npx @11ty/eleventy'
 3. `aws s3 sync _site <bucket_name>`
 4. (optional) Invalidate the cloudfront cache.
@@ -21,6 +22,6 @@ A *very* basic (currently) static site that is hosted in AWS via S3 and cloudfro
 ## TODO
 - Make taskfile actually work in multiple systems.
 - Better deployment process, then pipeline
-    - Fix the Taskfile then automate in github actions.
+    - Automate in github actions.
 - System Diagrams
 - Contact Form
